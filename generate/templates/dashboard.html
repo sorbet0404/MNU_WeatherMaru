@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Dashboard</h1>
+    <div id="real-time-data">
+        <h2>Real-Time Data</h2>
+        <pre id="real-time-json"></pre>
+    </div>
+    <div id="logs">
+        <h2>Latest Logs</h2>
+        <pre id="logs-json"></pre>
+    </div>
+    <script>
+        // Fetch real-time data
+        fetch('/api/data')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('real-time-json').textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(error => console.error('Error fetching real-time data:', error));
+
+        // Fetch latest logs
+        fetch('/api/logs')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('logs-json').textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(error => console.error('Error fetching logs:', error));
+    </script>
+</body>
+</html>

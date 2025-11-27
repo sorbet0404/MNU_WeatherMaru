@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PV Simulation Data</title>
+</head>
+<body>
+    <h1>PV Simulation Data</h1>
+    <button onclick="fetchData()">Load Data</button>
+    <table border="1" id="data-table">
+        <thead>
+            <tr>
+                <th>Datetime</th>
+                <th>Power Generation</th>
+                <th>Cumulative Generation</th>
+                <th>Irradiance</th>
+                <th>Temperature</th>
+                <th>Wind Speed</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        function fetchData() {
+            fetch('/pvsim')
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.querySelector("#data-table tbody");
+                    tableBody.innerHTML = ""; // Clear previous rows
+
+                    if (data.status === "success") {
+                        data.data.forEach(row => {
+                            const tr = document.createElement("tr");
+                            tr.innerHTML = `
+                                <td>${row.fcstDateTime}</td>
+                                <td>${row.powergen}</td>
+                                <td>${row.cum_powergen}</td>
+                                <td>${row.irrad}</td>
+                                <td>${row.temp}</td>
+                                <td>${row.wind}</td>
+                            `;
+                            tableBody.appendChild(tr);
+                        });
+                    } else {
+                        alert("Error: " + data.message);
+                    }
+                })
+                .catch(err => alert("Failed to fetch data: " + err));
+        }
+    </script>
+</body>
+</html>

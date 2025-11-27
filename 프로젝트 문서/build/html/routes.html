@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>routes package &#8212; Solar_Power_Monitor 1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=686e5160" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="models module" href="models.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="routes-package">
+<h1>routes package<a class="headerlink" href="#routes-package" title="Link to this heading">¶</a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+</section>
+<section id="module-routes.auth_routes">
+<span id="routes-auth-routes-module"></span><h2>routes.auth_routes module<a class="headerlink" href="#module-routes.auth_routes" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="routes.auth_routes.login">
+<span class="sig-prename descclassname"><span class="pre">routes.auth_routes.</span></span><span class="sig-name descname"><span class="pre">login</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#routes.auth_routes.login" title="Link to this definition">¶</a></dt>
+<dd><p>로그인 요청을 처리합니다.</p>
+<p>이 함수는 /login 엔드포인트로 전송된 POST 요청을 처리합니다.
+요청 데이터에서 사용자명과 비밀번호를 추출하고 간단한 인증
+확인을 수행합니다. 자격 증명이 ‘admin’과 ‘password’와 일치하면,
+성공 메시지를 반환합니다. 그렇지 않은 경우, 오류 메시지를 반환합니다.</p>
+<dl class="simple">
+<dt>반환:</dt><dd><p>Response: 성공 또는 오류를 나타내는 JSON 응답과 함께 HTTP
+상태 코드 200(성공) 또는 401(오류)을 반환합니다.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-routes.data_routes">
+<span id="routes-data-routes-module"></span><h2>routes.data_routes module<a class="headerlink" href="#module-routes.data_routes" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="routes.data_routes.get_forecast_data">
+<span class="sig-prename descclassname"><span class="pre">routes.data_routes.</span></span><span class="sig-name descname"><span class="pre">get_forecast_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#routes.data_routes.get_forecast_data" title="Link to this definition">¶</a></dt>
+<dd><p>예측 데이터를 가져옵니다.</p>
+<p>이 함수는 /forecast 엔드포인트에 대한 GET 요청을 처리합니다.
+데이터베이스에서 예측 데이터를 시간순으로 내림차순으로 정렬하여
+조회한 후, JSON 형식으로 반환합니다.</p>
+<dl class="simple">
+<dt>반환:</dt><dd><p>Response: 예측 데이터의 JSON 배열과 함께 HTTP 상태 코드 200을 반환합니다.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="routes.data_routes.get_real_time_data">
+<span class="sig-prename descclassname"><span class="pre">routes.data_routes.</span></span><span class="sig-name descname"><span class="pre">get_real_time_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#routes.data_routes.get_real_time_data" title="Link to this definition">¶</a></dt>
+<dd><p>실시간 데이터를 가져옵니다.</p>
+<p>이 함수는 /real_time 엔드포인트에 대한 GET 요청을 처리합니다.
+데이터베이스에서 실시간 데이터를 시간순으로 내림차순으로 정렬하여
+조회한 후, JSON 형식으로 반환합니다.</p>
+<dl class="simple">
+<dt>반환:</dt><dd><p>Response: 실시간 데이터의 JSON 배열과 함께 HTTP 상태 코드 200을 반환합니다.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-routes.log_routes">
+<span id="routes-log-routes-module"></span><h2>routes.log_routes module<a class="headerlink" href="#module-routes.log_routes" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="routes.log_routes.get_logs">
+<span class="sig-prename descclassname"><span class="pre">routes.log_routes.</span></span><span class="sig-name descname"><span class="pre">get_logs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#routes.log_routes.get_logs" title="Link to this definition">¶</a></dt>
+<dd><p>로그 데이터를 가져옵니다.</p>
+<p>이 함수는 /log 엔드포인트에 대한 GET 요청을 처리합니다.
+요청에서 날짜와 데이터 유형을 추출하여, 해당 날짜의 실시간 데이터 또는 예측 데이터를
+조회하여 JSON 형식으로 반환합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>date</strong> (<em>str</em>) – 로그 데이터를 가져올 날짜.</p></li>
+<li><p><strong>data_type</strong> (<em>str</em>) – ‘real_time’ 또는 ‘forecast’ 중 하나의 데이터 유형.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="simple">
+<dt>반환:</dt><dd><p>Response: 조회된 로그 데이터의 JSON 배열과 함께 HTTP 상태 코드 200을 반환합니다.
+잘못된 데이터 유형이 제공된 경우, 오류 메시지와 함께 HTTP 상태 코드 400을 반환합니다.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-routes">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-routes" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="routes.register_routes">
+<span class="sig-prename descclassname"><span class="pre">routes.</span></span><span class="sig-name descname"><span class="pre">register_routes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#routes.register_routes" title="Link to this definition">¶</a></dt>
+<dd><p>블루프린트를 Flask 애플리케이션에 등록합니다.</p>
+<p>이 함수는 주어진 Flask 애플리케이션 인스턴스에 여러 블루프린트를 등록합니다.
+각 블루프린트는 특정 URL 접두사를 사용하여 등록됩니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>app</strong> (<em>Flask</em>) – Flask 애플리케이션 인스턴스.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Solar_Power_Monitor</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">solar_power_monitor</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="app.html">app module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="config.html">config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="database.html">database module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html">models module</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">routes package</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="modules.html">solar_power_monitor</a><ul>
+      <li>Previous: <a href="models.html" title="previous chapter">models module</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2024, Mokpo_Univ_ScE_Spotlight_Team.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.1.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/routes.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
